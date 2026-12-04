@@ -13,7 +13,7 @@
 <div class="row"><button id="reset">초기화</button><button id="copy" class="primary">결과 복사</button></div><p id="message" role="status"></p><small>검수 내용은 현재 브라우저에만 저장됩니다. 공용 PC에서는 사용 후 초기화하세요.</small>
 </main><script>
 const $=id=>document.getElementById(id), key='audio-material-checklist-v1';
-const groups={quantity:['전체 머터리얼 수량 일치','에피소드 누락 및 중복 없음'],duration:['Video / M&E 길이 일치','Video / DIA 길이 일치','Video / M&E 싱크 일치','Video / DIA 싱크 일치'],audio:['M&E 음원 누락 없음','M&E 원본 대사 잔존 없음','DIA 음원 누락 없음','오디오 채널 구성 확인'],files:['에피소드 번호 일치','파일명 확인','폴더 구성 확인']};
+const groups={quantity:['전체 회차 수량 일치','에피소드 누락 및 중복 없음'],duration:['Video / M&E 길이 일치','Video / DIA 길이 일치','Video / M&E 싱크 일치','Video / DIA 싱크 일치'],audio:['M&E 음원 누락 없음','M&E 원본 대사 잔존 없음','DIA 음원 누락 없음','오디오 채널 구성 확인'],files:['에피소드 번호 일치','파일명 확인','폴더 구성 확인']};
 for(const [group,items] of Object.entries(groups))items.forEach((text,i)=>{const label=document.createElement('label');label.className='task';const input=document.createElement('input');input.type='checkbox';input.id=group+i;input.className='check';const span=document.createElement('span');span.textContent=text;label.append(input,span);$(group).append(label)});
 const fields=[...document.querySelectorAll('input,textarea,select')],checks=[...document.querySelectorAll('.check')];
 function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
